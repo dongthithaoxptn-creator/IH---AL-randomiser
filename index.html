@@ -343,7 +343,6 @@ kbd{background:var(--white);border:1px solid var(--line);border-radius:3px;paddi
       <h1>OPIC randomiser - Ms Thao's class - <a href="tel:0974427420">0974.427.420</a></h1>
       <div class="sub">Intermediate High – Advanced Low practice</div>
     </div>
-    <div class="tally" id="tally">0 asked</div>
   </header>
 
   <section id="home">
@@ -352,7 +351,7 @@ kbd{background:var(--white);border:1px solid var(--line);border-radius:3px;paddi
       <button class="home-card" id="goPractice">
         <span class="home-ico" aria-hidden="true">📝</span>
         <b>Luyện tập</b>
-        <span>Làm từng câu hỏi dạng chữ hoặc nghe audio. Học viên tự chọn thời gian, và có thể luyện phát âm theo mẫu.</span>
+        <span>Nghe từng combo câu hỏi bằng audio. Học viên tự chọn thời gian trả lời, và có thể luyện phát âm theo mẫu.</span>
       </button>
       <button class="home-card" id="goMock">
         <span class="home-ico" aria-hidden="true">🎧</span>
@@ -364,70 +363,7 @@ kbd{background:var(--white);border:1px solid var(--line);border-radius:3px;paddi
 
   <div id="practice" hidden>
   <div class="backrow"><button class="ghost backhome" id="backFromPractice">← Trang chính</button></div>
-  <div class="seg modetabs">
-    <button id="tabText" aria-pressed="true" style="flex:1">Text questions</button>
-    <button id="tabAudio" aria-pressed="false" style="flex:1">Audio questions</button>
-  </div>
-
-  <section id="textSection">
-  <main class="card">
-    <div class="rail" id="rail"><span id="railFill"></span></div>
-    <div class="cardbody">
-      <div class="eyebrow">
-        <span class="topic" id="topic">Ready</span>
-        <span class="tag" id="tag" hidden></span>
-      </div>
-      <div id="stage"><p class="qtext idle">Press <strong>Get a question</strong> and answer out loud for 60–90 seconds.</p></div>
-    </div>
-    <div class="strip">
-      <div class="clockbox">
-        <span class="dot" id="dot"></span>
-        <div>
-          <div class="clocklabel">Time remaining</div>
-          <span class="clock" id="clock">1:30</span>
-        </div>
-      </div>
-      <button class="ghost" id="timerBtn" style="padding:17px 30px;font-size:17px;font-weight:600">Start timer</button>
-      <div class="seg" role="group" aria-label="Answer length">
-        <button id="autoBtn" aria-pressed="true">Auto</button>
-        <button data-len="60" aria-pressed="false">60s</button>
-        <button data-len="90" aria-pressed="false">90s</button>
-        <button data-len="120" aria-pressed="false">120s</button>
-        <button data-len="150" aria-pressed="false">150s</button>
-      </div>
-    </div>
-  </main>
-
-  <div class="controls">
-    <button class="primary" id="go">Get a question</button>
-    <button class="ghost" id="comboBtn" aria-pressed="false">Combo set of 3</button>
-    <button class="ghost" id="rpBtn" aria-pressed="false">Role-play</button>
-  </div>
-  <p class="note" id="note"></p>
-
-  <details>
-    <summary>Topics <span class="count" id="topicCount"></span></summary>
-    <div class="panel">
-      <div class="chips" id="chips"></div>
-      <div class="mini">
-        <button id="selAll">Select all</button>
-        <button id="selNone">Clear</button>
-        <button id="reset">Reset asked questions</button>
-      </div>
-    </div>
-  </details>
-
-  <details>
-    <summary>Role-play types <span class="count" id="rpCount"></span></summary>
-    <div class="panel">
-      <div class="chips" id="rpChips"></div>
-    </div>
-  </details>
-
-  <p class="keys"><kbd>Space</kbd> new question &nbsp;·&nbsp; <kbd>T</kbd> start / stop timer &nbsp;·&nbsp; <kbd>C</kbd> combo set</p>
-  </section>
-
-  <section id="audioSection" hidden>
+  <section id="audioSection">
     <header class="masthead" style="margin-bottom:14px">
       <div class="sub">Audio drill · listen as many times as you like</div>
       <div class="tally" id="aTally">0 played</div>
@@ -717,122 +653,6 @@ kbd{background:var(--white);border:1px solid var(--line);border-radius:3px;paddi
 </div>
 
 <script>
-const BANK = {
- "Work":[["Describe", "You indicated that you work. Tell me about your company — what kind of company is it, when was it founded, where is it located, and what products or services does it provide?", 0], ["Routine", "Describe your typical workday. What do you do when you first arrive at the office, and what does the rest of your day look like?", 0], ["Past experience", "Tell me about a project you worked on at the office last week. What was it, how did it go, and did you attend any meetings for it?", 0]],
- "Housing":[["Describe", "Tell me about where you live. Describe your home — what does it look like and how many rooms does it have?", 0], ["Routine", "What is your typical routine at home? What do you usually do on weekdays compared to weekends?", 0], ["Compare", "Describe the home you grew up in as a child. How was it different from where you live now?", 0], ["Describe", "Talk about the different rooms in your home. Which is your favorite room, and what does it look like?", 0], ["Routine", "What do you do to keep your home clean and comfortable? What kinds of housework do you regularly do?", 0], ["Past experience", "We sometimes want to change something in our home — new furniture, fresh paint, some decorating. Tell me about a change you made to your home and why you made it.", 0], ["Past experience", "Talk about the place and surrounding area where you lived as a child. What do you remember about it?", 0], ["Past experience", "Tell me about a special memory you had at home with your family — perhaps you had guests over or hosted a celebration.", 0], ["Past experience", "Problems always arise in any home — things break, projects go wrong, or housemates don't cooperate. Tell me about some issues you've had at home.", 0], ["Past experience", "Choose one of those problems and explain everything that happened in detail — what caused it, and how did you resolve it?", 1], ["Routine", "Tell me about the different responsibilities in your home. Who is in charge of what, and how do you manage everything?", 0], ["Past experience", "Tell me about the household responsibilities you had as a child. What were you expected to do, and how did you manage them?", 0], ["Past experience", "Do you remember a specific incident as a child when you were unable to complete a task you were supposed to do? What happened and why?", 0], ["Compare", "Homes today are very different from those built in the past. How have homes in your country changed in recent years, in terms of design and technology?", 0], ["Opinion / issue", "Housing is often in the news. What do people in your country discuss when it comes to housing? Tell me about a news story you remember.", 0], ["Opinion / issue", "What are the major problems people face when renting a house or apartment? How do people deal with these issues, and how do they affect where people choose to live?", 0], ["Opinion / issue", "Talk about a specific modern appliance or device that people consider useful or convenient at home. Why do people think this appliance is useful?", 0], ["Compare", "How have home appliances changed our lives? How was life before these appliances different from life now? What is the biggest change?", 0]],
- "Movies":[["Describe", "You indicated that you enjoy watching films. What kinds of movies do you like, and why do you prefer them?", 0], ["Past experience", "Tell me about the last time you went to the cinema. Who did you go with, what did you do before and after the film?", 0], ["Past experience", "Tell me about a memorable film you watched in the past. What was it about, and what made it so special?", 0], ["Describe", "Describe the cinema you usually visit. What is it like? Give me as much detail as possible.", 0], ["Compare", "Could you compare the films made today with those you watched growing up? How have films changed over the years?", 0], ["Opinion / issue", "When you talk with friends about films, what topics do you usually discuss? Why do those things matter to you?", 0]],
- "Music":[["Describe", "You indicated that you enjoy listening to music. What kinds of music do you listen to, and who are some of your favorite musicians?", 0], ["Routine", "When and where do you usually listen to music? Do you listen to the radio or go to concerts? Tell me about the different ways you enjoy music.", 0], ["Compare", "When did you first become interested in music? How has your taste developed from childhood to today?", 0], ["Past experience", "Think back to a particularly memorable time when you heard live music. When was it, where were you, and what made it so unforgettable?", 0], ["Compare", "Pick two different types of music and compare them in detail — what are their similarities and differences?", 0], ["Opinion / issue", "What new electronic gadgets or equipment are people who like music interested in these days? What new products excite music lovers?", 0]],
- "Parks":[["Describe", "You indicated that you enjoy going to parks. What do you like about going to the park? Describe the types of parks you enjoy visiting.", 0], ["Past experience", "When was the last time you went to a park? Tell me everything that happened — who you were with, what you did, and how it went.", 0], ["Describe", "Tell me about the park you visit most often. Where is it, and what does it look like? Describe it in as much detail as possible.", 0], ["Past experience", "How did you first start going to parks? What made you visit parks in the first place, and why do you go to parks now?", 0], ["Past experience", "Tell me about a memorable experience you had at a park. Maybe there was a special event, or maybe something unexpected happened.", 0], ["Compare", "Pick two popular parks that you know of. Tell me about their similarities and differences.", 0], ["Opinion / issue", "I would like to know about one of the issues parks are facing today. What are the challenges public parks are dealing with?", 0], ["Compare", "Compare the activities that children do at parks to activities that adults do while they are there. What are the differences?", 0]],
- "Walking":[["Describe", "You indicated that you enjoy going for walks. Where do you usually go, and what do you like about walking?", 0], ["Past experience", "Tell me about the last time you went for a walk. Where did you go, who were you with, and what did you do?", 0], ["Compare", "Why did you first start going for walks? How has your interest in walking changed over the years, and why do you walk now?", 0]],
- "Beaches":[["Describe", "You indicated that you like going to the beach. Tell me about a beach you enjoy visiting. What does it look like?", 0], ["Routine", "What kinds of things do you like to do when you go to the beach? Tell me about your typical beach activities.", 0], ["Describe", "Tell me about a particularly memorable or beautiful beach you visited. What did it look like, and what was your impression of the place?", 0], ["Past experience", "Tell me about a particularly memorable trip to the beach. Who were you with, what did you do, and what made it special?", 0]],
- "Domestic Trips":[["Describe", "You indicated that you enjoy traveling domestically. Where have you been within your country, and what do you enjoy about domestic travel?", 0], ["Past experience", "Tell me about your most recent domestic trip. Where did you go, who did you go with, and what did you do?", 0], ["Routine", "What kinds of things do you do to prepare for a trip? Walk me through your preparation routine.", 0], ["Past experience", "Traveling can lead to many interesting, funny, or unexpected experiences. Tell me about one unforgettable travel experience. When did it happen, where were you, and what made it so memorable?", 0], ["Compare", "People often say that traveling has become more difficult in the past five years. What kinds of changes have you noticed while traveling, and how have they affected travelers?", 0], ["Opinion / issue", "What are some issues people have regarding trips? What concerns do they typically raise, what causes them, and what's being done about them?", 0]],
- "Overseas Trips":[["Describe", "Have you been abroad? Where have you traveled, and what was the experience like?", 0], ["Past experience", "Tell me about your first trip to another country. When did you go, where did you visit, what did you do, and who did you go with?", 0], ["Past experience", "Sometimes something out of the ordinary happens while traveling. Tell me about a surprising, unexpected, or unusual experience during a trip. When and where did it happen, and what exactly took place?", 0], ["Describe", "Tell me about a popular place tourists like to visit when traveling outside your country. Why do they like going there?", 0], ["Past experience", "Think about another country you visited when you were young. Describe what that country was like, and what your impressions were.", 0], ["Compare", "How has traveling to other countries changed over the years? Is it easier or more difficult than before? Describe what international travel was like in the past and what changes you've seen.", 0], ["Opinion / issue", "When people discuss traveling to other countries, what are they most interested in seeing or doing? Why are these things so important to travelers?", 0]],
- "Vacations At Home":[["Describe", "Some people choose to stay home during their holidays rather than travel. Do you do this? What do you enjoy about it?", 0], ["Past experience", "Describe exactly what you did during your last vacation at home. Walk me through it from the first to the last day, and tell me about the people you saw.", 0], ["Past experience", "Could you tell me about an unusual or unexpected experience you had during a vacation at home? What happened, who was involved, and why was it memorable?", 0]],
- "Bars":[["Describe", "Do you ever go to bars? What kind of bars do you enjoy, and what do you typically do when you go?", 0], ["Routine", "Describe the bar you go to most often. Tell me everything about that place in detail.", 0], ["Past experience", "Tell me about a memorable incident that happened at a bar. What exactly happened, and why was it special?", 0], ["Routine", "What do you normally do when you have gatherings at bars with friends? Walk me through what happens when you get together.", 0], ["Past experience", "Tell me about a special visit to a bar — perhaps a celebration like a birthday. What did you do before, during, and after?", 0], ["Compare", "People nowadays don't go to bars just to drink. What kinds of activities do they do now, and how have bar activities changed over the years?", 0], ["Opinion / issue", "The police sometimes have to raid bars for various reasons. Tell me about a news story you saw involving the police and a bar.", 0]],
- "Restaurants":[["Describe", "Tell me about the kinds of restaurants you like to visit. What do you enjoy about them?", 0], ["Past experience", "Tell me about a memorable experience you had at a restaurant. What happened, and why do you remember it so well?", 0], ["Past experience", "Talk about the last time you used a take-away or food-delivery service. Where did you order from, and how did it go?", 0], ["Past experience", "Tell me about a time you used a take-away or delivery service to prepare for a special occasion. What did you order, and how did it go?", 0], ["Opinion / issue", "Many restaurants are adapting their menus to suit more health-conscious customers. What changes have you noticed in restaurants in your country?", 0], ["Compare", "Chain restaurants and small local restaurants offer very different experiences. Tell me about your experience of both, and what the biggest difference is.", 0], ["Compare", "What changes have you noticed in restaurants or eating out over the past few years? How was eating out different in the past, and what's brought about these changes?", 0], ["Opinion / issue", "When your friends or family discuss restaurants they like or dislike, what aspects do they talk about most? How do those things affect the dining experience?", 0], ["Opinion / issue", "Many fast-food and delivery restaurants now offer healthier choices. Why do you think this change has happened in recent years — consumer pressure, market forces, or something else?", 0], ["Opinion / issue", "What are the latest trends in take-away or delivery food that people are talking about? Perhaps it's about ordering apps, new menus, or something else.", 0], ["Opinion / issue", "How do busy working people usually get their meals on weekdays? Do they order in, eat out, or do something else?", 0]],
- "Coffee Shops":[["Routine", "Do you enjoy going to coffee shops? What do you like about them, and what do you usually do when you're there?", 0], ["Routine", "What do you normally do when you go to coffee shops? Are there meetings or gatherings there?", 0], ["Past experience", "Tell me about a memorable incident that happened at a coffee shop. What happened, who was involved, and how did it unfold?", 0], ["Past experience", "Talk about the first coffee shop you ever went to. What was special about that place, and what do you remember most?", 0]],
- "Gatherings":[["Describe", "Tell me about gatherings and celebrations in your country. What do people typically do when they get together to celebrate?", 0], ["Past experience", "What did you do at your last gathering or celebration? What was the occasion, and what made it special?", 0], ["Past experience", "Tell me about a memorable incident that happened at a gathering or celebration. Why was it so unforgettable?", 0], ["Describe", "Where do people usually have celebrations or parties in your area? Is it at someone's home, a park, or somewhere else? Describe the place in detail.", 0], ["Compare", "How were gatherings or celebrations when you were a child? How are they different from now? What kinds of events are more popular recently?", 0], ["Opinion / issue", "Gatherings and celebrations are important to people in a city, but organizing them takes time, energy, and money. What issues do people talk about when organizing these events?", 0], ["Compare", "Gatherings in small towns are often different from those in big cities. Tell me about the similarities and differences between celebrations in small towns and big cities in your country.", 0], ["Opinion / issue", "What kinds of concerns do you hear people express about gatherings in your area? Do people complain about traffic, parking, noise, or other issues?", 0]],
- "Food":[["Describe", "What are some popular dishes in your country? Tell me about one dish in particular — what is it, and what makes it so special?", 0], ["Routine", "What do you eat on a typical day? Tell me everything in detail.", 0], ["Past experience", "Tell me about a memorable experience you had while eating something. It could be something good or bad. What happened, and why was it so special?", 0], ["Past experience", "When was the last time you had healthy food? Who were you with, and how did you feel? What was special about that experience?", 0], ["Compare", "How has food shopping changed over the last 20 years? What are the changes in how people buy their food?", 0], ["Opinion / issue", "There are sometimes news reports about food safety. Food can be contaminated or affected by dangerous bacteria. Tell me about a news report you watched regarding a food safety incident.", 0]],
- "Health":[["Compare", "How have people's ideas about health and healthy living changed over time? What did people do to stay healthy when you were a child, and how is it different from today?", 0], ["Describe", "Describe a healthy person you know. What makes them so healthy, and what habits do they maintain?", 0], ["Past experience", "Have you ever changed a habit or part of your lifestyle for your health? Maybe you started working out or eating healthier. Tell me about that change.", 0], ["Past experience", "Talk about one specific thing you did for your health. What kind of impact did it have, and how did it affect you?", 0], ["Compare", "Different generations have different views on what is healthy. Some think people have to be skinny to be healthy, while others believe they need to be muscular. What did your parents and grandparents think, and how is that different from today?", 0], ["Opinion / issue", "Tell me about a recent news story you saw related to health issues. What was it about, and how did your community react?", 0], ["Compare", "Tell me about the gym you used to go to in the past. What was it like, what facilities did it have, and how is it different from the gym you go to today?", 0]],
- "Internet":[["Routine", "What do people normally do on the internet? What kinds of activities are most common?", 0], ["Routine", "What do you personally do on the internet? Do you shop online or share videos? Tell me about all your online activities.", 0], ["Past experience", "Tell me about your early experience of using the internet. What do you particularly remember about it?", 0], ["Past experience", "I'm sure you have things you remember seeing on the internet. Talk about a memorable post you saw online. Why was it memorable?", 0], ["Opinion / issue", "What kinds of concerns do people have about internet use nowadays? They could be about safety, privacy, or security. How have these concerns affected people's lives?", 0], ["Compare", "How is internet usage different among people in different age groups? How do young people use the internet differently from older people?", 0]],
- "Phones":[["Describe", "What do you like most about your phone? Maybe you love the camera or certain applications. Tell me why you like those features.", 0], ["Routine", "What do you do on your phone besides talking? Do you update your social media or play games? Tell me everything.", 0], ["Routine", "I'd like to know about the phone calls that you make. What kinds of things do you talk about with your friends over the phone?", 0], ["Past experience", "How did you choose your current phone? Did someone recommend it? What were the main things that made you buy that phone?", 0], ["Compare", "Describe how people used cell phones five years ago. What did they do with their phones and apps then? What are some of the biggest changes in how people use phones today?", 0], ["Opinion / issue", "In some societies, there is concern that young people aren't developing face-to-face communication skills because they spend too much time on their phones. What do people in your country think about this?", 0]],
- "Technology":[["Describe", "What kinds of technology do people typically use in your country? What are the most common forms of technology?", 0], ["Routine", "What piece of technology do you use most often? Tell me about the typical technology you use every day.", 0], ["Compare", "Technology has definitely changed over time. Tell me about an early memory you have of a piece of technology. How has it changed?", 0], ["Past experience", "Problems often come up because of our dependence on technology. Think about a time you experienced a problem because a piece of technology wasn't working properly. What happened?", 0]],
- "Shopping":[["Routine", "Where do you usually go when you need to buy something? What do you typically buy, and what do you like about that place?", 0], ["Past experience", "Think of your early memories of shopping. Was there a store you remember from your childhood? What did it look like, and what was your impression?", 0], ["Past experience", "Sometimes funny or unexpected things happen while shopping. Tell me about a memorable shopping experience.", 0], ["Past experience", "When was the last time you went shopping? Where did you go, what did you buy, and who did you go with?", 0], ["Compare", "Shopping has changed a lot over the years. What are some significant changes in people's shopping habits?", 0], ["Opinion / issue", "What kinds of products or services do you hear shoppers talking about these days? Why are they generating so much interest?", 0]],
- "Fashion":[["Describe", "What kinds of clothes do people in your country typically wear? Do they dress differently for work versus leisure?", 0], ["Describe", "What kinds of clothes do you like to wear? What's your fashion style, and what are you wearing today?", 0], ["Compare", "Fashion is always changing. Tell me about the clothes that were popular when you were younger. How were they different from what's popular today?", 0], ["Past experience", "Tell me about the last time you bought a new piece of clothing. What did you need to buy, where did you find it, and were there any challenges?", 0]],
- "Furniture":[["Describe", "Tell me about the furniture you have at home. Is there a particular piece you love most?", 0], ["Routine", "Tell me about how you use your furniture on a typical day. What kinds of things do you do with it?", 0], ["Compare", "Tell me about the furniture you had at home when you were a child. Was it different from the furniture you use today?", 0], ["Past experience", "Tell me about a time you had a problem with your furniture. What happened, and how did you solve it?", 0]],
- "Weather":[["Describe", "Tell me about the weather where you live. What is it like in each season, and which season do you enjoy most?", 0], ["Describe", "How is the weather today where you are? Is it cold, warm, or something in between? Talk about today's weather in detail.", 0], ["Past experience", "Severe weather can cause a lot of damage. Tell me about an experience you had related to severe weather. What was the problem, and how did people respond?", 0], ["Compare", "How has the weather in your country changed over the years? What was the weather like when you were a child, and how is it different now?", 0]],
- "Transportation":[["Describe", "Tell me about how people get around in your country. What are the most common means of transportation?", 0], ["Routine", "What means of transportation do you personally use to get around? Do you drive your own car or take public transport?", 0], ["Compare", "How did you travel when you were a child? Were the types of transportation different back then? Describe how people used to get around in your city.", 0], ["Past experience", "Transportation problems sometimes come up — cars break down, trains run late, or traffic gets bad. Tell me about a transportation problem you had and how you dealt with it.", 0]],
- "Holidays":[["Describe", "Tell me about some popular holidays in your country. Where do people celebrate them, and what do they typically do?", 0], ["Past experience", "Talk about a holiday memory from your childhood. Where were you, what did the place look like, and what do you remember most clearly?", 0], ["Past experience", "Talk about the most recent holiday you celebrated. Why was it memorable, and was there anything special about it?", 0], ["Describe", "What are some holidays in your country? What do people typically do during them, and what's special about them?", 0], ["Opinion / issue", "What are some issues or concerns people have regarding holidays? What do people do to address those issues?", 0]],
- "Banks":[["Describe", "Tell me about the banks in your country. What do they typically look like, and where are they usually located?", 0], ["Routine", "Tell me what goes on when you visit the bank. What do you do from the moment you walk in until you leave?", 0], ["Compare", "Banks have definitely changed over time. Tell me about a bank you remember from your childhood. How was it different from banks today?", 0], ["Past experience", "Sometimes problems happen at the bank. Tell me about a problem you had — maybe the bank was closed or made a mistake. What happened, and how did you solve it?", 0]],
- "Appointments":[["Describe", "What kinds of appointments do you make in your life? How do you arrange them, and where do you typically go?", 0], ["Routine", "What kinds of things do you do when you make appointments? Walk me through the process.", 0], ["Past experience", "Talk about an appointment you made as a child. What was it for, and what happened?", 0], ["Past experience", "Unexpected things can happen with appointments. Tell me about a memorable incident — what happened, and how did you deal with it?", 0]],
- "Geography":[["Describe", "Describe your country's geography. Are there mountains, lakes, or rivers? What is it like?", 0], ["Describe", "Pick a favorite place in your country from your childhood. Describe it in detail. What do you remember about it?", 0], ["Past experience", "People often have memorable experiences when they explore their country's geography. Tell me a memorable story — maybe a mountain you climbed or a beach you visited.", 0], ["Past experience", "Tell me about an early memory of your country's geography. Maybe it was a special place or an important landmark.", 0], ["Compare", "How has your country changed in the past decade — in urban development, tourism, or another area? Pick one area and describe it in detail.", 0], ["Compare", "Talk about a country that is geographically similar to your country. What changes has it gone through in recent years?", 0], ["Opinion / issue", "Tell me about an article you read about the country you mentioned. What was it about — politics, economy, or something else?", 1], ["Compare", "Tell me in detail about changes you've observed in the relationship between your country and other countries — in economy, sports, culture, or politics.", 0], ["Opinion / issue", "Think about a specific historic event that affected the relationship between your country and a neighboring nation. What was the event, and what did it lead to?", 0]],
- "Recycling":[["Routine", "How is recycling practiced in your country? What do people specifically do, and how does the system work?", 0], ["Routine", "What kinds of things do you recycle? Tell me about all the different items.", 0], ["Past experience", "Problems sometimes happen while recycling — maybe pickup didn't come, items were too big, or containers were knocked over. Tell me about a problem you had.", 0], ["Compare", "Tell me what recycling was like when you were a child. Was there a place to take recyclables? Any special containers? Describe the experience.", 0], ["Compare", "Recycling has changed over the years. Tell me how recycling materials were collected in the past and how this has evolved.", 0], ["Opinion / issue", "Stories about recycling are often in the media. Tell me about a news story you heard related to recycling or the environment.", 0]],
- "Free Time":[["Describe", "Where do people in your country typically go in their free time? What are the most popular places?", 0], ["Compare", "What was your free time like in the past? Did you have more or less free time back then, and how was it different?", 0], ["Past experience", "Tell me about the last time you had some free time. When was it, what did you do, and who did you spend it with?", 0], ["Describe", "What do people in your country typically do in their free time? What's special about those activities?", 0]],
- "Family & Friends":[["Describe", "Tell me about your family. Who are the members of your family, and what are they like?", 0], ["Past experience", "Talk about what you recently did with your family members or friends. Tell me about the activities you did together.", 0], ["Past experience", "Tell me about a special event or holiday you celebrated with your family or friends. What made it so special?", 0], ["Past experience", "Talk about a time you recently visited a friend or family member. What did you do when you got there, and what was memorable?", 0], ["Compare", "Describe two different friends or family members. Describe each in detail, then tell me about their similarities and differences.", 0], ["Opinion / issue", "When you get together with friends or family, what topics do you usually discuss? Why are these things important to you?", 0]],
- "Hotels":[["Describe", "Tell me about hotels in your country. What are they typically like, and where are they usually located?", 0], ["Routine", "What do you typically do when you stay at a hotel? Walk me through your routine from check-in to check-out.", 0], ["Past experience", "People often remember beautiful or interesting hotels. Tell me about a hotel you remember. Where was it, what was it like, and why was it memorable?", 0], ["Past experience", "When was the last time you stayed at a hotel? Where were you, why were you there, and what did you do?", 0]],
- "Newspapers":[["Routine", "Do you read newspapers? What kinds of news do you follow, and how do you usually get your news?", 0], ["Compare", "How did you first become interested in reading newspapers? How has that interest developed over the years?", 0], ["Describe", "What kinds of newspapers are there in your country? What kinds of news do they typically report, and what sections do they have?", 0], ["Past experience", "Tell me about a story you read or saw that interested you. What made it more memorable than others, and what were your thoughts after reading it?", 0], ["Compare", "How are newspapers different today than they were in the past? What has changed about how the news is reported?", 0], ["Compare", "Newspapers are going through a transition from paper to digital. How has this change affected the way people get their news?", 0]],
- "Television":[["Routine", "What kinds of television programs do you enjoy watching? Tell me about your viewing habits.", 0], ["Routine", "When do you watch TV most often? Where do you watch it, and who do you watch with? What do you do while watching?", 0], ["Compare", "What were TV programs like when you were young? How are they different now? How have TV programs changed over the years?", 0], ["Compare", "How did you first become interested in watching TV? What kinds of programs did you like as a child, and how has your interest changed over time?", 0]],
- "Industry":[["Describe", "What are the main industries in your country? How have they changed in recent years?", 0], ["Describe", "Talk about a well-known company in the industry you just mentioned. What is special about that company?", 1], ["Describe", "Tell me about the benefits that industry provides. What kind of good does it do for your country?", 0], ["Describe", "What kinds of companies do young people in your country want to work for? Why do they want to work for those companies?", 0], ["Opinion / issue", "Tell me about an incident that occurred in the industry you follow. Maybe a company released something that disappointed people. How did you react?", 1], ["Compare", "How do people prepare for future work in your country's industries? Do they get general education first, specific training, or learn on the job? How has this changed over time?", 0]],
- "Text Messages":[["Routine", "Tell me about the kinds of text messages you typically send to your friends. What do you usually talk about?", 0], ["Routine", "Tell me when and where you send text messages most often. Who do you exchange messages with?", 0], ["Past experience", "Tell me about a memorable text message you got in the past. Who was it from, what was it about, and what made it memorable?", 0], ["Past experience", "We sometimes have problems sending text messages. Tell me about a time you had trouble sending one — what was the background, and how did you deal with it?", 0]],
- "Identification Cards":[["Describe", "What identification cards do you currently have? Tell me in detail when and how you use them.", 0], ["Routine", "I'd like to know about the procedures you went through to get an identification card. Walk me through them from start to finish.", 0], ["Past experience", "How did you feel when you first got an identification card? When was it, what was the card for, and what do you remember?", 0]],
-};
-
-const RP = {
- "rp1": {
-  "name": "Role-play 1 — Ask questions",
-  "short": "Ask questions",
-  "secs": 60,
-  "items": [
-   "You are at a clothing store and need to buy some clothes. Ask the sales assistant three or four questions about the items you'd like to purchase.",
-   "You see a sign at your favorite store advertising a big sale. Go inside and ask three or four questions to find out as much as you can about it.",
-   "There is a newly opened store in your neighborhood. Call a friend who knows about the new store and ask some questions to get information.",
-   "Your friend told you about a food store he or she goes to. Call your friend and ask about the food store to get some information.",
-   "You are planning a trip. Call a travel agency and ask three or four questions about the package you're interested in.",
-   "You need to buy a train ticket to visit a friend this weekend. Go to the ticket counter at the train station and ask three or four questions to get the information you need.",
-   "You are planning to go on a trip to a country where your friend lives. Call your friend and ask about the geography there, plus two or three questions regarding your travel plans.",
-   "You've arrived in a new city and need a hotel for the night. Go to the reception desk, describe the kind of room you want, and ask three or four questions.",
-   "You are going on vacation to another country. Call a hotel there and ask what the weather is like. You want to know what clothes to bring. Ask two or three more questions about your travel plans.",
-   "You are going on a business trip to another country. Call a hotel you want to stay at and ask three or four questions about it.",
-   "You'd like to buy a new mobile phone. Call a store and ask three or four questions about the models available.",
-   "You want to take your friend to the cinema. Call the theater and ask three or four questions to get tickets for you and your friend.",
-   "You are in a shop and you spot a piece of furniture you like. Go to the sales assistant and ask three or four questions about the item you wish to buy.",
-   "You would like to find a house to live in. Call a management office and ask three or four questions about getting a house."
-  ]
- },
- "rp2": {
-  "name": "Role-play 2 — Problem solving",
-  "short": "Problem solving",
-  "secs": 90,
-  "items": [
-   "The clothes you ordered have arrived, but one of the shirts has a problem. Call the clothing store, explain the issue, and offer two or three alternatives to resolve it.",
-   "You get home and realize the item you just bought is damaged. Call the store, explain the situation, and propose solutions.",
-   "You left your wallet behind at the store. Call the store, explain the situation, and give two or three alternatives.",
-   "You accidentally left your groceries behind at the food store. Call the food store, explain the situation, and give two or three solutions.",
-   "You've booked a non-refundable plane ticket, but something has come up and you can't travel. Call your travel agent, explain the situation, and offer alternatives.",
-   "When you get to the train station, you miss your train and will be late meeting your friend. Call your friend, explain the situation, and offer some alternatives.",
-   "You cannot go on the trip because of some reason. Call your friend and explain the situation. Give two or three alternatives.",
-   "There are no rooms available at the hotel. Leave a message for your travel companions explaining the situation and suggesting alternatives.",
-   "The clothes you brought on vacation are not suitable for the weather. Call a clothing store, explain the situation, and ask two or three questions about clothes they have on sale.",
-   "You were supposed to go on a business trip with your boss. Something has come up suddenly and you can't go. Call your boss, explain the situation, and make two or three suggestions to keep the business moving forward.",
-   "You have received the new phone, but the features are not what you expected. You would like to return it and get a replacement. Call the store, explain the situation, and make arrangements to get a new product.",
-   "When you and your friend arrive at the cinema, you discover that you have been sold the wrong tickets. Explain the situation to the staff at the ticket booth and offer two or three alternatives to resolve the problem.",
-   "When the furniture is delivered to your home, you discover a serious problem with it. Call the store, explain the situation, and offer two or three alternatives to resolve the issue.",
-   "You have moved into the new house but found out that one of the windows is broken. Call the repair shop, explain the situation, and explain why you need a new window as soon as possible."
-  ]
- },
- "rp3": {
-  "name": "Role-play 3 — Similar experience",
-  "short": "Similar experience",
-  "secs": 120,
-  "items": [
-   "Have you ever been unhappy with something you bought or a service you received? Tell me everything that happened and how you dealt with it.",
-   "That's the end of the situation. Have you ever bought something that didn't work or was damaged? Tell me about the item, what was wrong with it, and how you resolved the situation.",
-   "Have you ever left something behind at a restaurant or a store? It could have been your wallet, your phone, or something else important. Give me all the details.",
-   "Talk about a food store you go to often. How did you first find it, what's special about that store, and what do they offer?",
-   "Have you ever had a surprising, unexpected, or unusual experience during a trip? Tell me when and where you were, and give me all the details of what happened.",
-   "Have you ever traveled somewhere but missed a bus, train, or plane? Tell me where you were going, what happened, and what you did to get to your destination.",
-   "Have you ever been on a trip to another country? How was the geography there different from your country's geography?",
-   "Think about a time when your travel plans did not work out as expected. What happened, what did everyone do, and how was the situation finally resolved?",
-   "Have you ever had trouble due to unexpected weather? Who were you with, and how did you deal with the situation? Tell me everything that happened.",
-   "Have you ever had a problem during a business trip or leisure trip? What was the nature of the problem, and how did you deal with it?",
-   "Have you ever bought a piece of technology that turned out to be different from what you expected? Was the feature not what you wanted, or did it simply not work properly? Tell me about that experience in detail.",
-   "Have you ever bought tickets for a concert or planned a trip — or made plans of any kind — and then had to cancel at the last minute because something came up? When did it happen? What exactly occurred, and what did you do to resolve the situation?",
-   "Have you ever bought a piece of furniture and had a problem with it when it arrived? What was the problem, and how did you deal with the situation?",
-   "Tell me about a time when you broke something at home. What exactly happened, and how did you solve the problem? Give me all the details from beginning to end."
-  ]
- }
-};
-const RPKEYS = Object.keys(RP);
-const rpActive = new Set(RPKEYS);
-let rp = false;
-
-const TOPICS = Object.keys(BANK);
-const TOTAL = TOPICS.reduce((n,t)=>n+BANK[t].length,0)
-  + RPKEYS.reduce((n,k)=>n+RP[k].items.length,0);
-const active = new Set(TOPICS);
-let used = new Set(), asked = 0, combo = false;
-let len = 90, left = 90, tick = null, running = false;
-
 /* ---------- audio bank (built from "IH - AL Guide.pdf" by tools/wire_app.py) ----------
    Each entry is [file, type, transcript, id, book combo (3 or 2; 0 = role-play/intro), needs (id of the question it refers back to),
    asks about the survey (1/0), kind ('topic'|'rp'|'intro'), topic number / role-play number]. Paths are relative to this HTML file. */
@@ -1201,73 +1021,6 @@ let curClip = null, listens = 0, textShown = false;
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random()*a.length)];
 
-/* ---------- topic chips ---------- */
-const chips = $('chips');
-TOPICS.forEach(t=>{
-  const b = document.createElement('button');
-  b.className='chip'; b.textContent=t; b.setAttribute('aria-pressed','true');
-  b.onclick=()=>{ active.has(t)?active.delete(t):active.add(t);
-    b.setAttribute('aria-pressed', active.has(t)); refreshCount(); };
-  chips.appendChild(b);
-});
-const rpChips = $('rpChips');
-RPKEYS.forEach(k=>{
-  const b = document.createElement('button');
-  b.className='chip'; b.textContent=RP[k].name+'  ·  '+RP[k].secs+'s';
-  b.setAttribute('aria-pressed','true');
-  b.onclick=()=>{ rpActive.has(k)?rpActive.delete(k):rpActive.add(k);
-    b.setAttribute('aria-pressed', rpActive.has(k)); refreshCount(); };
-  rpChips.appendChild(b);
-});
-function refreshCount(){
-  $('rpCount').textContent = rpActive.size+' of '+RPKEYS.length+' on'; $('topicCount').textContent = active.size+' of '+TOPICS.length+' on'; }
-function setAll(on){ active.clear(); if(on) TOPICS.forEach(t=>active.add(t));
-  [...chips.children].forEach(b=>b.setAttribute('aria-pressed',on)); refreshCount(); }
-$('selAll').onclick=()=>setAll(true);
-$('selNone').onclick=()=>setAll(false);
-$('reset').onclick=()=>{ used.clear(); asked=0; updateTally(); say('Deck reset. All '+TOTAL+' questions are back in.'); };
-refreshCount();
-
-function updateTally(){ $('tally').textContent = asked+' asked'; }
-function say(m){ $('note').textContent = m||''; }
-
-/* ---------- picking ---------- */
-function poolOf(topic){
-  const all = BANK[topic].map((q,i)=>({topic,type:q[0],text:q[1],id:topic+i,needs:q[2]})).filter(q=>!q.needs);
-  const fresh = all.filter(q=>!used.has(q.id));
-  return fresh.length ? fresh : all;
-}
-/* flat pool: every question in every active topic, equal chance */
-function poolAll(){
-  const all = [];
-  active.forEach(t=>BANK[t].forEach((q,i)=>{ if(!q[2]) all.push({topic:t,type:q[0],text:q[1],id:t+i}); }));
-  const fresh = all.filter(q=>!used.has(q.id));
-  return fresh.length ? fresh : all;
-}
-function drawOne(){
-  const q = pick(poolAll()); used.add(q.id); return q;
-}
-function drawRP(){
-  const all = [];
-  rpActive.forEach(k=>RP[k].items.forEach((t,i)=>all.push(
-    {key:k, topic:RP[k].name, type:RP[k].short, secs:RP[k].secs, text:t, id:k+i})));
-  const fresh = all.filter(q=>!used.has(q.id));
-  const q = pick(fresh.length ? fresh : all); used.add(q.id); return q;
-}
-function drawCombo(){
-  const topic = pick([...active]);
-  const all = poolOf(topic).slice();
-  const grab = types=>{
-    const i = all.findIndex(q=>types.includes(q.type));
-    return i<0 ? all.splice(Math.floor(Math.random()*all.length),1)[0] : all.splice(i,1)[0];
-  };
-  all.sort(()=>Math.random()-0.5);
-  const set = [grab(['Describe']), grab(['Routine','Compare']), grab(['Past experience'])].filter(Boolean);
-  set.forEach(q=>used.add(q.id));
-  return {topic,set};
-}
-
-/* ---------- render ---------- */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rollInto(el, final, randomText, done){
   if(reduced){ el.textContent=final; el.classList.remove('rolling'); done(); return; }
@@ -1278,59 +1031,6 @@ function rollInto(el, final, randomText, done){
     if(++n>7){ clearInterval(iv); el.textContent=final; el.classList.remove('rolling'); done(); }
   },45);
 }
-function rollTopic(final, done){
-  rollInto($('topic'), final, ()=> rp ? RP[pick(RPKEYS)].name : pick(TOPICS), done);
-}
-function render(){
-  if(rp && !rpActive.size){ say('No role-play types selected — switch at least one back on.'); return; }
-  if(!rp && !active.size){ say('No topics selected — switch at least one back on.'); return; }
-  say('');
-  const stage = $('stage'), tag = $('tag');
-  tag.hidden = true;
-  let secs;
-  if(rp){
-    const q = drawRP();
-    asked++;
-    secs = q.secs;
-    rollTopic(q.topic.toUpperCase(),()=>{
-      tag.textContent = q.type + ' · ' + secs + 's'; tag.hidden = false;
-      stage.innerHTML = '<p class="qtext fade">'+q.text+'</p>';
-    });
-  } else if(combo){
-    const {topic,set} = drawCombo();
-    asked += set.length;
-    secs = COMBO_TIME;
-    rollTopic(topic.toUpperCase(),()=>{
-      stage.innerHTML = '<ol class="combo fade">' + set.map((q,i)=>
-        '<li><span class="n">Q'+(i+1)+'</span><div class="qq"><em>'+q.type+' · '+
-        (TIME_BY_TYPE[q.type]||90)+'s</em>'+q.text+'</div></li>').join('') + '</ol>';
-    });
-  } else {
-    const q = drawOne();
-    asked++;
-    secs = TIME_BY_TYPE[q.type] || 90;
-    rollTopic(q.topic.toUpperCase(),()=>{
-      tag.textContent = q.type + ' · ' + secs + 's'; tag.hidden = false;
-      stage.innerHTML = '<p class="qtext fade">'+q.text+'</p>';
-    });
-  }
-  updateTally();
-  lastAutoLen = secs;
-  if(auto) setLen(secs); else { stopTimer(); resetTimer(); }
-}
-$('go').onclick = render;
-$('comboBtn').onclick = e => {
-  combo = !combo;
-  if(combo){ rp = false; $('rpBtn').setAttribute('aria-pressed','false'); }
-  e.currentTarget.setAttribute('aria-pressed', combo);
-  say(combo ? 'Combo set on — three linked questions from one topic, just like the real test.' : 'Single question mode.');
-};
-$('rpBtn').onclick = e => {
-  rp = !rp;
-  if(rp){ combo = false; $('comboBtn').setAttribute('aria-pressed','false'); }
-  e.currentTarget.setAttribute('aria-pressed', rp);
-  say(rp ? 'Role-play mode on — ask questions, solve a problem, or tell a similar experience.' : 'Back to the topic bank.');
-};
 
 /* ---------- audio mode ---------- */
 const player = $('player');
@@ -1533,19 +1233,15 @@ $('aAutoBtn').onclick=()=>{
 aSetLen(90); aMarkAuto(true);
 
 /* ---------- screens: home → practice / mock test ---------- */
-let mode = 'home', practiceTab = 'text';
-function setMode(m){      /* the two practice tabs */
+let mode = 'home', practiceTab = 'audio';
+function setMode(m){      /* practice is audio only */
   mode = m; practiceTab = m;
-  $('textSection').hidden = m!=='text';
   $('audioSection').hidden = m!=='audio';
-  $('tabText').setAttribute('aria-pressed', String(m==='text'));
-  $('tabAudio').setAttribute('aria-pressed', String(m==='audio'));
   if(m!=='audio'){ player.pause(); aStopTimer(); }
-  if(m!=='text') stopTimer();
 }
 function go(view){
   if(window.mockStop) window.mockStop();
-  player.pause(); aStopTimer(); stopTimer();
+  player.pause(); aStopTimer();
   $('home').hidden = view!=='home';
   $('practice').hidden = view!=='practice';
   $('mockSection').hidden = view!=='mock';
@@ -1554,8 +1250,6 @@ function go(view){
   if(view==='mock' && window.mockOpen) window.mockOpen();
   window.scrollTo(0,0);
 }
-$('tabText').onclick = ()=>setMode('text');
-$('tabAudio').onclick = ()=>setMode('audio');
 $('goPractice').onclick = ()=>go('practice');
 $('goMock').onclick = ()=>go('mock');
 $('backFromPractice').onclick = ()=>go('home');
@@ -1574,55 +1268,7 @@ const TIME_BY_TYPE = {
   'Role-play · Problem'       : 90,    /* explain the problem and offer 2–3 alternatives */
   'Similar experience'        : 120    /* the follow-up story after a role-play */
 };
-const COMBO_TIME = 120;
-let auto = true;
-let lastAutoLen = 90;
-
-function setLen(n){
-  len = n;
-  document.querySelectorAll('.seg button[data-len]').forEach(x=>
-    x.setAttribute('aria-pressed', String(+x.dataset.len === n)));
-  stopTimer(); resetTimer();
-}
-function markAuto(on){
-  auto = on;
-  $('autoBtn').setAttribute('aria-pressed', String(on));
-}
-
 function fmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-function paint(){
-  $('clock').textContent = fmt(left);
-  const pct = ((len-left)/len)*100;
-  $('railFill').style.width = pct+'%';
-  const low = left<=15 && left>0;
-  $('clock').classList.toggle('low',low);
-  $('rail').classList.toggle('low',low);
-}
-function startTimer(){
-  if(running) return;
-  running = true; $('dot').classList.add('live'); $('timerBtn').textContent='Stop timer';
-  tick = setInterval(()=>{
-    left--; paint();
-    if(left<=0){ stopTimer(); say("Time's up — that's the length you're aiming for."); }
-  },1000);
-}
-function stopTimer(){
-  running=false; clearInterval(tick);
-  $('dot').classList.remove('live'); $('timerBtn').textContent='Start timer';
-}
-function resetTimer(){ left=len; paint(); }
-$('timerBtn').onclick=()=>{ if(running){stopTimer();} else { if(left<=0) resetTimer(); startTimer(); } };
-
-/* manual pick switches auto off */
-document.querySelectorAll('.seg button[data-len]').forEach(b=>{
-  b.onclick=()=>{ markAuto(false); setLen(+b.dataset.len); };
-});
-/* Auto re-applies the length that matches the question on screen */
-$('autoBtn').onclick=()=>{
-  markAuto(!auto);
-  if(auto) setLen(lastAutoLen);
-};
-setLen(90); markAuto(true); updateTally();
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown',e=>{
@@ -1636,10 +1282,6 @@ addEventListener('keydown',e=>{
     else if(k==='t'){ $('aTimerBtn').click(); }
     return;
   }
-  if(e.code==='Space'){ e.preventDefault(); render(); }
-  else if(k==='t'){ $('timerBtn').click(); }
-  else if(k==='c'){ $('comboBtn').click(); }
-  else if(k==='r'){ $('rpBtn').click(); }
 });
 
 /* ---------- Practise & Shadow ----------
@@ -2114,7 +1756,6 @@ const onNewClip=()=>{
 $('aGo').addEventListener('click',onNewClip);
 $('aNext').addEventListener('click',onNewClip);
 $('ppOpen').onclick=()=>openPanel(0);
-$('tabText').addEventListener('click',closePanel);
 $('goMock').addEventListener('click',closePanel);
 $('backFromPractice').addEventListener('click',closePanel);
 $('ppClose').onclick=closePanel;
